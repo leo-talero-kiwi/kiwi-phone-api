@@ -45,6 +45,8 @@ def test_normalize_invalid_returns_422(client: TestClient) -> None:
     assert "detail" in body
     assert "raw" in body
     assert body["raw"] == "123"
+    assert "reason" in body
+    assert body["reason"]  # non-empty string
 
 
 # ── /batch-normalize ─────────────────────────────────────────────────────────
@@ -94,3 +96,9 @@ def test_batch_normalize_with_country_code(client: TestClient) -> None:
     )
     assert response.status_code == 200
     assert response.json()["results"][0]["normalized"] == "+525551234567"
+
+
+def test_batch_normalize_empty_list(client: TestClient) -> None:
+    response = client.post("/batch-normalize", json={"phones": []})
+    assert response.status_code == 200
+    assert response.json() == {"results": []}
