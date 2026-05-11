@@ -1,9 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class NormalizeRequest(BaseModel):
     phone: str
-    country_code: str = "1"
+    country_code: str = Field(default="1", pattern=r"^\d{1,3}$")
 
 
 class NormalizeResponse(BaseModel):
@@ -12,7 +12,7 @@ class NormalizeResponse(BaseModel):
 
 class BatchNormalizeRequest(BaseModel):
     phones: list[str]
-    country_code: str = "1"
+    country_code: str = Field(default="1", pattern=r"^\d{1,3}$")
 
 
 class BatchNormalizeItem(BaseModel):

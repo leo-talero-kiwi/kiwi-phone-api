@@ -20,6 +20,8 @@ from src.normalizer import normalize
     ("787 320 4362", "1", "+17873204362"),
     # non-default country code
     ("5551234567", "52", "+525551234567"),
+    # pre-formatted international E.164 with multi-digit CC
+    ("+525551234567", "52", "+525551234567"),
 ])
 def test_normalize_success(raw: str, country_code: str, expected: str) -> None:
     assert normalize(raw, country_code) == expected
